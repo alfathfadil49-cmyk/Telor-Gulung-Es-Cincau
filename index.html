@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ BOOM! TELUR GULUNG & ES CINCAU ⚡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 1. BACKGROUND HEBOH BERGERAK */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #ff1e00, #ff9100, #00c853, #0091ea, #9c27b0);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            overflow-x: hidden; position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 2. EFEK PARTIKEL MELAYANG (CONFETTI) */
+        .confetti {
+            position: absolute; width: 10px; height: 10px; background-color: #fff;
+            top: -10%; z-index: 0; opacity: 0.7;
+            animation: fall 5s linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* 3. CONTAINER KARTU */
+        .container { position: relative; z-index: 1; width: 92%; max-width: 400px; padding: 20px 0; }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95); border-radius: 40px;
+            overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            text-align: center; border: 6px solid #fff;
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .header-banner {
+            width: 100%; height: 120px;
+            background: linear-gradient(45deg, #ff5252, #ffab40);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; font-weight: 900;
+        }
+
+        .header-banner span { font-size: 50px; animation: bounce 2s infinite; }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .content { padding: 20px; }
+        
+        h1 { margin: 0; color: #d84315; font-size: 28px; font-weight: 900; line-height: 1; }
+        .tagline { font-size: 12px; color: #ff5722; font-weight: 700; display: block; margin-top: 5px; }
+
+        /* 4. MENU DENGAN EMOJI */
+        .options { text-align: left; margin-top: 20px; }
+        .menu-title { font-weight: 900; font-size: 13px; color: #444; margin: 15px 0 8px; text-transform: uppercase; border-left: 4px solid #ff5722; padding-left: 8px; }
+        
+        .option-item {
+            display: block; background: #fff; border: 3px solid #f0f0f0;
+            padding: 15px; margin-bottom: 10px; border-radius: 20px;
+            cursor: pointer; transition: 0.3s;
+        }
+
+        input[type="radio"], input[type="checkbox"] { display: none; }
+        
+        /* Highlight Pilihan */
+        input[name="paket"]:checked + .option-item { border-color: #ff5722; background: #fff3f0; box-shadow: 0 5px 15px rgba(255,87,34,0.3); }
+        input[type="checkbox"]:checked + .option-item { border-color: #00c853; background: #e8f5e9; box-shadow: 0 5px 15px rgba(0,200,83,0.3); }
+
+        .flex-box { display: flex; justify-content: space-between; align-items: center; }
+        .item-name { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+        .price { font-weight: 900; color: #2e7d32; background: #e8f5e9; padding: 2px 10px; border-radius: 10px; }
+
+        /* 5. TOMBOL WHATSAPP GOKIL */
+        .btn-order {
+            display: block; background: linear-gradient(45deg, #25d366, #128c7e);
+            color: #fff; text-decoration: none; padding: 18px; border-radius: 25px;
+            font-size: 20px; font-weight: 900; margin-top: 20px;
+            box-shadow: 0 10px 20px rgba(37,211,102,0.4); transition: 0.3s;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .btn-reset {
+            background: none; border: none; color: #999; font-size: 11px; 
+            text-decoration: underline; cursor: pointer; margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        for (let i = 0; i < 20; i++) {
+            let div = document.createElement('div');
+            div.className = 'confetti';
+            div.style.left = Math.random() * 100 + 'vw';
+            div.style.backgroundColor = ['#ff0', '#f0f', '#0ff', '#0f0', '#fff'][Math.floor(Math.random() * 5)];
+            div.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            div.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(div);
+        }
+    </script>
+
+    <div class="container">
+        <div class="card">
+            <div class="header-banner">
+                <span>🍢🔥🥤</span>
+                <div style="font-size: 10px;">JAJANAN PALING VIRAL!</div>
+            </div>
+            
+            <div class="content">
+                <h1>TELUR GULUNG &<br>ES CINCAU</h1>
+                <span class="tagline">Mantap Jiwa, Harga Pelajar! ✨</span>
+                
+                <div class="options">
+                    <div class="menu-title">🍢 PILIH TELUR GULUNG:</div>
+                    
+                    <input type="radio" name="paket" id="p1">
+                    <label for="p1" class="option-item">
+                        <div class="flex-box">
+                            <span class="item-name">🎓 Paket Pelajar (4 tusuk)</span>
+                            <span class="price">5rb</span>
+                        </div>
+                    </label>
+
+                    <input type="radio" name="paket" id="p2">
+                    <label for="p2" class="option-item">
+                        <div class="flex-box">
+                            <span class="item-name">👑 Paket Sultan (10 tusuk)</span>
+                            <span class="price">10rb</span>
+                        </div>
+                    </label>
+
+                    <div class="menu-title">🥤 PILIH MINUMAN:</div>
+                    
+                    <input type="checkbox" id="es-cincau">
+                    <label for="es-cincau" class="option-item">
+                        <div class="flex-box">
+                            <span class="item-name">🧊 Es Cincau Legend</span>
+                            <span class="price">6rb</span>
+                        </div>
+                    </label>
+                </div>
+
+                <a href="#" id="wa-link" class="btn-order">ORDER SEKARANG! 🚀</a>
+                <button class="btn-reset" onclick="resetTelur()">❌ Batalkan Pilihan Telur</button>
+                
+                <p style="font-size: 9px; color: #bbb; margin-top: 15px;">Pembayaran Cash Langsung Di Stand</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const link = document.getElementById('wa-link');
+        const p1 = document.getElementById('p1');
+        const p2 = document.getElementById('p2');
+        const cincau = document.getElementById('es-cincau');
+        const nomorHP = "6285813059965";
+
+        function resetTelur() {
+            p1.checked = false;
+            p2.checked = false;
+            updateWhatsApp();
+        }
+
+        function updateWhatsApp() {
+            let pesan = "";
+            let paketTelur = "";
+            
+            if(p1.checked) paketTelur = "Paket Pelajar (4 tusuk)";
+            if(p2.checked) paketTelur = "Paket Sultan (10 tusuk)";
+
+            if (paketTelur && !cincau.checked) {
+                // Hanya Telur
+                pesan = `Halo Mimin! Mau beli *${paketTelur}* dong! Otw nih! 🍢🔥`;
+            } 
+            else if (paketTelur && cincau.checked) {
+                // Telur + Cincau
+                pesan = `Halo Mimin! Mau beli *${paketTelur}* sama Es Cincau Legendnya Min 1! Otw nih! 🍢🥤✨`;
+            } 
+            else if (!paketTelur && cincau.checked) {
+                // Hanya Cincau
+                pesan = `Halo Mimin! Mau beli *Es Cincau Legend* aja min 1! Segerin dulu mimin! 🥤🧊`;
+            } 
+            else {
+                // Kosong
+                pesan = `Halo Mimin! Mau tanya menu Telur Gulung & Es Cincau dong!`;
+            }
+
+            link.href = `https://wa.me/${nomorHP}?text=${encodeURIComponent(pesan)}`;
+        }
+
+        [p1, p2, cincau].forEach(el => el.addEventListener('change', updateWhatsApp));
+        updateWhatsApp();
+    </script>
+</body>
+</html>
